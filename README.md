@@ -44,51 +44,60 @@ sudo apt update
 sudo apt install python3-venv -y
 python3 -m venv faceenv
 source faceenv/bin/activate
+```
+
 ### 2. Install required packages
-bash
-Copy code
+```bash
 sudo apt install python3-opencv python3-picamera2 python3-numpy -y
 pip install imutils
+```
+
 ### 3. (Optional) Install extra tools for development
-bash
-Copy code
+```bash
 sudo apt install thonny mu-editor -y
-### 🚀 Run the Program
-bash
-Copy code
+```
+
+---
+
+## 🚀 Run the Program
+```bash
 python3 face_pixelate.py
-Keyboard Controls
-Key	Function
-p	Toggle pixelation ON/OFF
-r	Change resolution
-q	Quit the program
+```
 
-🧠 Model Details
-Model: ResNet-10 SSD (res10_300x300_ssd_iter_140000.caffemodel)
+### Keyboard Controls
+| Key | Function |
+|-----|-----------|
+| **p** | Toggle pixelation ON/OFF |
+| **r** | Change resolution |
+| **q** | Quit the program |
 
-Framework: Caffe
+---
 
-Configuration: deploy.prototxt
+## 🧠 Model Details
+- **Model:** `ResNet-10 SSD (res10_300x300_ssd_iter_140000.caffemodel)`  
+- **Framework:** Caffe  
+- **Configuration:** `deploy.prototxt`  
+- **Input Size:** 300×300  
+- **Confidence Threshold:** 0.5  
 
-Input Size: 300×300
+---
 
-Confidence Threshold: 0.5
+## 🖼️ Output Example
+The system shows a live feed with pixelated faces in real-time:  
+- Detected faces are covered with pixel blocks.  
+- Frame rate (FPS) is displayed on screen.  
+- Resolution and model info shown in overlay text.
 
-🖼️ Output Example
-The system shows a live feed with pixelated faces in real-time:
+---
 
-Detected faces are covered with pixel blocks.
-
-Frame rate (FPS) is displayed on screen.
-
-Resolution and model info shown in overlay text.
-
-🧾 License
-This project is released under the MIT License.
+## 🧾 License
+This project is released under the **MIT License**.  
 You are free to use, modify, and distribute it with proper attribution.
 
-💬 Author
-Amir Hossein Eslahchi
-Embedded Systems & Computer Vision Engineer
-📧 Contact: [YourEmail@example.com]
+---
+
+## 💬 Author
+**Amir Hossein Eslahchi**  
+Embedded Systems & Computer Vision Engineer  
+📧 Contact: [YourEmail@example.com]  
 🔗 GitHub: [github.com/YourUsername]

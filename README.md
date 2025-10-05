@@ -1,33 +1,94 @@
-# Raspberry Pi 5 – Real-Time Face Detection and Pixelation
-
-A real-time **face detection and anonymization system** built with **Python, OpenCV (DNN-SSD)**, and **Picamera2**.  
-It detects faces from the Raspberry Pi camera feed and applies **pixelation (mosaic)** for privacy-preserving video processing.
-
----
-
-## 🚀 Features
-
-- Real-time **face detection** using OpenCV DNN (SSD-ResNet10)
-- **Pixelation effect** for privacy protection
-- Adjustable **pixel block size**
-- Dynamic **resolution switching** (480p / 720p / 1080p)
-- Real-time **performance display** (FPS, latency, face ratio)
-- Keyboard controls for toggling features
+# Real-Time Face Detection and Pixelation System – Raspberry Pi 5  
+**Author:** Amir Hossein Eslahchi  
+**Date:** October 2025  
 
 ---
 
-## 🧠 Tech Stack
+## 🧠 Overview
+This project implements a **real-time face detection and pixelation system** on the **Raspberry Pi 5** using **Python**, **OpenCV**, and **Picamera2**.  
+It detects faces in live camera feeds and automatically applies a pixelation effect to maintain privacy.  
+The system uses the **ResNet-10 SSD (Caffe model)** for accurate and efficient face detection.
 
-- **Language:** Python 3  
-- **Libraries:** OpenCV, NumPy, Picamera2  
-- **Hardware:** Raspberry Pi 5 + Camera Module (CSI interface)
+---
+
+## 🎯 Features
+- Real-time face detection on Raspberry Pi 5  
+- Automatic pixelation of detected faces  
+- Adjustable pixelation intensity  
+- Keyboard-based controls (toggle pixelation, change resolution, etc.)  
+- Runs entirely on-device (no cloud processing)  
+- Works with both CSI and USB cameras  
+
+---
+
+## 🧩 Hardware Requirements
+- Raspberry Pi 5 (recommended for performance)  
+- Raspberry Pi Camera Module (CSI) or USB webcam  
+- HDMI display  
+- Keyboard for runtime controls  
+
+---
+
+## 🧰 Software Requirements
+- Raspberry Pi OS (Bookworm or later)  
+- Python 3.11 or newer  
+- Virtual environment (`venv`) recommended  
 
 ---
 
 ## ⚙️ Installation
 
-### 1️⃣ Create Virtual Environment
+### 1. Create and activate virtual environment
 ```bash
+sudo apt update
+sudo apt install python3-venv -y
 python3 -m venv faceenv
 source faceenv/bin/activate
-pip install --upgrade pip
+### 2. Install required packages
+bash
+Copy code
+sudo apt install python3-opencv python3-picamera2 python3-numpy -y
+pip install imutils
+### 3. (Optional) Install extra tools for development
+bash
+Copy code
+sudo apt install thonny mu-editor -y
+### 🚀 Run the Program
+bash
+Copy code
+python3 face_pixelate.py
+Keyboard Controls
+Key	Function
+p	Toggle pixelation ON/OFF
+r	Change resolution
+q	Quit the program
+
+🧠 Model Details
+Model: ResNet-10 SSD (res10_300x300_ssd_iter_140000.caffemodel)
+
+Framework: Caffe
+
+Configuration: deploy.prototxt
+
+Input Size: 300×300
+
+Confidence Threshold: 0.5
+
+🖼️ Output Example
+The system shows a live feed with pixelated faces in real-time:
+
+Detected faces are covered with pixel blocks.
+
+Frame rate (FPS) is displayed on screen.
+
+Resolution and model info shown in overlay text.
+
+🧾 License
+This project is released under the MIT License.
+You are free to use, modify, and distribute it with proper attribution.
+
+💬 Author
+Amir Hossein Eslahchi
+Embedded Systems & Computer Vision Engineer
+📧 Contact: [YourEmail@example.com]
+🔗 GitHub: [github.com/YourUsername]
